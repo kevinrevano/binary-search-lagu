@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pencarian Lagu Taylor Swift</title>
+
+    <style>
+
+*{
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: url("{{ url_for('static', filename=image) }}");
+
+    background-size: cover;
+
+    background-position: center;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+.overlay {
+
+    background: rgba(0, 0, 0, 0.5);
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+}
+
+.container {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+
+    text-align: center;
+}
+
+h2 {
+
+    font-size: 50px;
+
+    color: white;
+
+    margin-bottom: 30px;
+}
+
+label {
+
+    color: white;
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+select {
+
+    width: 220px;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: none;
+
+    font-size: 16px;
+
+    margin-top: 10px;
+
+    margin-bottom: 25px;
+
+    text-align: center;
+}
+
+form {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+input {
+
+    width: 70%;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    border: none;
+
+    font-size: 16px;
+
+    outline: none;
+
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+button {
+
+    padding: 14px 22px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #667eea, #764ba2);
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+button:hover {
+
+    transform: scale(1.05);
+
+    opacity: 0.9;
+}
+
+.info {
+
+    margin-top: 20px;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+}
+
+.result {
+
+    margin-top: 20px;
+
+    font-weight: bold;
+
+    font-size: 18px;
+}
+
+.success {
+
+    color: #90ee90;
+}
+
+.error {
+
+    color: #ff7b7b;
+}
+
+h3 {
+
+    color: white;
+
+    margin-top: 25px;
+}
+
+ul {
+
+    list-style: none;
+
+    padding: 0;
+
+    margin-top: 10px;
+}
+
+li {
+
+    color: white;
+
+    margin-bottom: 8px;
+
+    font-size: 17px;
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="overlay">
+    <div class="container">
+        <h2>Pencarian Lagu Taylor Swift</h2>
+
+        <form method="POST">
+            <form method="POST">
+    <h3>Pilih Album</h3>
+    <select name="album" onchange="this.form.submit()">
+
+        {% for album in albums %}
+
+            <option value="{{ album }}"
+                {% if album == selected_album %}
+                    selected
+                {% endif %}
+            >
+                {{ album }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <input type="text" name="keyword"
+           placeholder="Masukkan judul lagu..."
+           value="{{keyword}}">
+
+    <button type="submit">Cari</button>
+
+</form>
+
+<p class="info">
+     Total Lagu dalam Album {{ selected_album }} : {{ total_songs }}
+</p>
+        
+
+        {% if result %}
+            <div class="result 
+                {% if 'tidak' in result %}
+                    error
+                {% else %}
+                    success
+                {% endif %}
+            ">
+                {{ result }}
+            </div>
+
+            <h3>Riwayat pencarian</h3>
+            <ul>
+
+                {% for item in history %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+
+            </ul>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
